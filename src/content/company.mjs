@@ -66,14 +66,15 @@ export const pillars = [
   },
 ];
 
-// Figures published on github.com/SAML-Toolkits (organization README, data of 19 November 2025).
+// Total downloads from each package registry, December 2026: PePy for python3-saml (PyPI, CI
+// downloads included), RubyGems for ruby-saml, Packagist for php-saml.
 export const stats = [
-  { value: '132M', label: 'downloads of python3-saml' },
-  { value: '119M', label: 'downloads of ruby-saml' },
-  { value: '33M', label: 'downloads of php-saml' },
+  { value: '235M', label: 'downloads of python3-saml' },
+  { value: '142M', label: 'downloads of ruby-saml' },
+  { value: '58M', label: 'downloads of php-saml' },
   { value: '2013', label: 'the year Sixto started leading the toolkits' },
 ];
-export const statsNote = 'Total downloads as published on github.com/SAML-Toolkits, November 2025.';
+export const statsNote = 'Total downloads from PyPI (as counted by PePy, CI included), RubyGems and Packagist, December 2026; python-saml as published on github.com/SAML-Toolkits, November 2025.';
 
 export const platforms = ['Magento', 'Adobe Commerce', 'Mage-OS', 'Matomo', 'LimeSurvey', 'WordPress', 'Moodle'];
 

@@ -21,7 +21,7 @@ export const landings = [
       title: 'Why this SAML extension',
       lead: 'SAML is easy to get almost right. The difference is in signatures, edge cases and what happens when a vulnerability is found.',
       items: [
-        { title: 'By the author of the toolkit', text: 'Sixto Martín wrote php-saml, the SAML library for PHP with 33 million downloads, and maintains it today. When a SAML vulnerability is reported, he is the one who fixes it.' },
+        { title: 'By the author of the toolkit', text: 'Sixto Martín wrote php-saml, the SAML library for PHP with 58 million downloads, and maintains it today. When a SAML vulnerability is reported, he is the one who fixes it.' },
         { title: 'Pay once', text: 'A one-time purchase on the Adobe Commerce Marketplace: $349 for customers, $399 for customers and admins. Test and development environments are included.' },
         { title: 'Proven in production', text: 'Rated 5.0 out of 5 on the Marketplace. Used by companies such as Cisco, Philips, Royal Mail, Securitas, Mazda, Toyota, Hilton, PwC and Deloitte, and by universities.' },
         { title: 'The whole protocol', text: 'Sign-in and single logout started by the store or by the identity provider, signed and encrypted messages, and identity provider certificate rotation.' },

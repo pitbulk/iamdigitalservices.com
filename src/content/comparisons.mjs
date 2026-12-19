@@ -44,7 +44,7 @@ export const comparisons = [
       { title: 'Pay once, not every year', text: '$349 for customers, or $399 for customers and admins, paid once. miniOrange sells SAML SSO as a yearly subscription: admin sign-in needs its Premium plan, $449 a year on Magento Open Source and $499 on Adobe Commerce.' },
       { title: 'One edition, everything in it', text: 'Single logout, signed and encrypted messages, attribute, group and role mapping and multi-store support come with our extension. At miniOrange, single logout starts with the Standard plan, and signed and encrypted messages, role mapping and admin sign-in with Premium.' },
       { title: 'The whole response is checked', text: 'Our extension runs php-saml in strict mode, on by default: signature, issuer, audience, destination, recipient and validity times. The free miniOrange edition 4.2.4 checks the signature, but reads the validity times and the audience without enforcing them.' },
-      { title: 'From the author of php-saml', text: 'Sixto Martín wrote php-saml, the SAML toolkit for PHP with 33 million downloads, and fixes it when a vulnerability is reported. He maintains the extension, the toolkit under it and the free Anti-Replay add-on.' },
+      { title: 'From the author of php-saml', text: 'Sixto Martín wrote php-saml, the SAML toolkit for PHP with 58 million downloads, and fixes it when a vulnerability is reported. He maintains the extension, the toolkit under it and the free Anti-Replay add-on.' },
     ],
     cost: {
       title: 'What it costs',
