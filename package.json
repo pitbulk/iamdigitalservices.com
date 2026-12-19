@@ -1,0 +1,11 @@
+{
+  "name": "iamdigitalservices.com",
+  "private": true,
+  "description": "Website of IAM Digital Services SL, published with GitHub Pages.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node build.mjs",
+    "serve": "node build.mjs && node serve.mjs"
+  }
+}
