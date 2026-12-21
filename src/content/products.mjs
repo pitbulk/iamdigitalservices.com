@@ -470,7 +470,7 @@ export const openSource = [
     install: 'pip install python3-saml',
     short: 'SAML toolkit for Python 3, with examples for Django, Flask and Pyramid.',
     text: [
-      'python3-saml adds SAML 2.0 single sign-on and single logout to Python applications. It is used by about 2,800 projects and downloaded more than 6 million times a month.',
+      'python3-saml adds SAML 2.0 single sign-on and single logout to Python applications. It is used by about 2,800 projects and downloaded about 7.3 million times a month.',
     ],
     features: ['SP-initiated and IdP-initiated single sign-on', 'Single logout', 'Signed and encrypted assertions', 'Service provider metadata', 'Django, Flask and Pyramid examples'],
     source: 'https://github.com/SAML-Toolkits/python3-saml',
