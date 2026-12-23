@@ -134,6 +134,16 @@ ${group('toolkit', byPlatform(openSource, 'toolkit'))}${group('plugin', byPlatfo
 }
 
 // The link to the comparison page, inside the product description (the only place that links to it).
+// An add-on names the products it needs, with their price, before anything else.
+function requiresBox(p) {
+  const r = p.requires;
+  if (!r) return '';
+  const items = r.slugs.map((s) => bySlug[s]).filter(Boolean)
+    .map((q) => `<li><a href="${productUrl(q)}">${esc(q.name)}</a>${q.price ? ` <small>${money(q.price, q.currency)} one-time</small>` : ''}</li>`);
+  const head = r.any ? `Requires one of these extensions${r.note ? `, ${esc(r.note)}` : ''}` : `Requires${r.note ? ` (${esc(r.note)})` : ''}`;
+  return `<div class="req-box"><b>${head}</b><ul>${items.join('')}${join(r.extra || [], (x) => `<li>${esc(x)}</li>`)}</ul></div>`;
+}
+
 // An unmaintained open source project points to the commercial product that replaces it.
 function upgradeLink(p) {
   const q = p.upgrade && bySlug[p.upgrade.slug];
@@ -165,7 +175,7 @@ export function product(p) {
   const vids = p.videos || [];
   const main = `<div class="pmain">
 <div class="prose">${join(p.text, (t) => `<p>${esc(t)}</p>`)}</div>
-${cmpLink(p)}${upgradeLink(p)}
+${cmpLink(p)}${upgradeLink(p)}${requiresBox(p)}
 ${vids.length ? `<h2 class="h-sub" id="video">Video</h2><div class="video-row ${vids.length === 1 ? 'one' : ''}">${join(vids, (v) => video(v))}</div>${videoNote}` : ''}
 <h2 class="h-sub">Features</h2>${checks(p.features)}
 ${p.compatibility?.length ? `<h2 class="h-sub">Compatibility</h2>${checks(p.compatibility)}` : ''}

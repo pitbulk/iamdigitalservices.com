@@ -46,7 +46,7 @@ export function productMd(p) {
 - Where to get it: ${whereToGet(p)}
 ${p.marketName && p.marketName !== p.name ? `- Name on the ${p.store || 'Marketplace'}: ${p.marketName}\n` : ''}${p.version ? `- Marketplace version: ${p.version}\n` : ''}${p.release ? `- Latest release: ${p.release}\n` : ''}${p.stars ? `- GitHub stars: ${p.stars}\n` : ''}${p.installs ? `- Active installations: ${p.installs}\n` : ''}${p.downloads ? `- Downloads: ${p.downloads}\n` : ''}${p.rating ? `- Rating: ${p.rating}\n` : ''}${p.install ? `- Install: \`${p.install}\`\n` : ''}
 ${p.text.join('\n\n')}
-${p.upgrade ? `\nCommercial version: ${link(bySlug[p.upgrade.slug].name, productPath(bySlug[p.upgrade.slug]))} (${p.upgrade.note}; ${priceText(bySlug[p.upgrade.slug])})\n` : ''}${comparisonFor(p.slug) ? `\nCompared with miniOrange (price, editions, checks): ${U}${comparisonPath(comparisonFor(p.slug))}\n` : ''}
+${p.requires ? `\nRequires${p.requires.any ? ' one of' : ''}: ${[...p.requires.slugs.map((s) => `${link(bySlug[s].name, productPath(bySlug[s]))} (${priceText(bySlug[s])})`), ...(p.requires.extra || [])].join(p.requires.any ? ' or ' : ', ')}${p.requires.note ? `, ${p.requires.note}` : ''}\n` : ''}${p.upgrade ? `\nCommercial version: ${link(bySlug[p.upgrade.slug].name, productPath(bySlug[p.upgrade.slug]))} (${p.upgrade.note}; ${priceText(bySlug[p.upgrade.slug])})\n` : ''}${comparisonFor(p.slug) ? `\nCompared with miniOrange (price, editions, checks): ${U}${comparisonPath(comparisonFor(p.slug))}\n` : ''}
 ## Features
 
 ${bullets(p.features)}

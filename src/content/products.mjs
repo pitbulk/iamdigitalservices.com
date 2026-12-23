@@ -593,7 +593,8 @@ export const openSource = [
     status: 'maintained',
     release: '1.0.1',
     install: 'composer require iamdigitalservices/onelogin-module-saml2-antireplay',
-    short: 'Free add-on for both Magento SAML extensions: a SAML response that was already used is refused, so a captured response cannot be posted again.',
+    short: 'Free add-on that requires one of our Magento SAML extensions: a SAML response that was already used is refused, so a captured response cannot be posted again.',
+    requires: { any: true, slugs: ['magento-saml-sso-customers', 'magento-saml-sso-customers-admins'], note: 'version 1.11.0 or later' },
     text: [
       'Every SAML response accepted by the SAML extension has its assertion ID stored. An assertion ID that was already processed is refused, so a SAML response captured from a browser or a log cannot be replayed. It covers the customer sign-in and, with the customers and admins edition, the admin sign-in.',
       'Open source on GitHub and installed with Composer from Packagist.',
@@ -622,7 +623,8 @@ export const openSource = [
     status: 'maintained',
     release: '1.0.0',
     install: 'composer require iamdigitalservices/magento-fido-webauthn-passkey-two-factor-auth',
-    short: 'Adds Passkey to the providers of Magento Two-Factor Authentication: administrators confirm their password sign-in with one of their passkeys.',
+    short: 'Free add-on of Passkey Sign-In: Passkey becomes a provider of Magento Two-Factor Authentication, so administrators confirm their password sign-in with a passkey.',
+    requires: { slugs: ['magento-passkeys'], extra: ['Magento_TwoFactorAuth enabled'] },
     text: [
       'A free, open source add-on of Passkey Sign-In. Next to Google Authenticator, Duo, Authy and U2F, administrators can use a passkey as their second factor after the password: Touch ID, Windows Hello, a phone, a security key or a password manager. It uses the same passkeys and settings as the passkey sign-in.',
       'It is a separate package because it extends classes of Magento_TwoFactorAuth, which not every store installs.',
@@ -636,7 +638,7 @@ export const openSource = [
       'Email to the administrator when the passkey becomes or stops being their second factor',
       'Reset with bin/magento security:tfa:reset <user> iam_passkey',
     ],
-    compatibility: ['Requires Passkey Sign-In (Adobe Commerce Marketplace) and Magento_TwoFactorAuth', 'Magento Open Source, Adobe Commerce and Mage-OS 2.4.7 and later', 'PHP 8.2 or later'],
+    compatibility: ['Requires Passkey Sign-In for customers and admins (Adobe Commerce Marketplace) and Magento_TwoFactorAuth enabled', 'Magento Open Source, Adobe Commerce and Mage-OS 2.4.7 and later', 'PHP 8.2 or later'],
     source: 'https://github.com/pitbulk/magento-fido-webauthn-passkey-two-factor-auth-releases',
     extraLinks: [{ label: 'Package on Packagist', url: 'https://packagist.org/packages/iamdigitalservices/magento-fido-webauthn-passkey-two-factor-auth' }],
     videos: ['N_Jp670INk4'],
