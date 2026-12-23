@@ -36,7 +36,7 @@ export const company = {
   sponsor: 'https://github.com/sponsors/SAML-Toolkits',
   intro:
     'We are a consultancy for security and compliance, specialised in identity and access management. ' +
-    'We build the sign-in, provisioning and audit features that Magento, Matomo and LimeSurvey lack, ' +
+    'We build the sign-in, provisioning and audit features that Magento, Matomo, LimeSurvey and OsTicket lack, ' +
     'and we maintain the open source SAML toolkits that thousands of applications rely on.',
 };
 
@@ -76,7 +76,7 @@ export const stats = [
 ];
 export const statsNote = 'Total downloads from PyPI (as counted by PePy, CI included), RubyGems and Packagist, December 2026; python-saml as published on github.com/SAML-Toolkits, November 2025.';
 
-export const platforms = ['Magento', 'Adobe Commerce', 'Mage-OS', 'Matomo', 'LimeSurvey', 'WordPress', 'Moodle'];
+export const platforms = ['Magento', 'Adobe Commerce', 'Mage-OS', 'Matomo', 'LimeSurvey', 'OsTicket', 'WordPress', 'Moodle'];
 
 export const standards = [
   ['SAML 2.0', 'Single sign-on and single logout'],
@@ -164,7 +164,7 @@ export const services = [
     text: 'Support contracts for our extensions and for applications built on the SAML toolkits.',
     items: [
       'Support by email and video call',
-      'Upgrades to new versions of Magento, Matomo and LimeSurvey',
+      'Upgrades to new versions of Magento, Matomo, LimeSurvey and OsTicket',
       'Priority security fixes and advance notice of advisories',
       'Review of your php-saml, python3-saml or ruby-saml integration',
     ],
@@ -188,12 +188,12 @@ export const founder = {
     'Sixto has worked on identity federation since 2007. He wrote the SAML toolkits used across the PHP, Python and Ruby ecosystems, and he still maintains them.',
   bio: [
     'Sixto Martín is a software engineer from Seville who has spent his career on one subject: how people sign in, and how applications trust each other about it.',
-    'He started at Yaco Sistemas, building identity federations for universities, and contributed to SimpleSAMLphp. In 2013 he joined OneLogin, where he wrote and led the open source SAML toolkits for PHP, Python, Ruby and Java. Along the way he implemented SAML plugins for WordPress, Moodle, Joomla, Drupal, LimeSurvey, Matomo, Tiki Wiki and other applications.',
+    'He started at Yaco Sistemas, building identity federations for universities, and contributed to SimpleSAMLphp. In 2013 he joined OneLogin, where he wrote and led the open source SAML toolkits for PHP, Python, Ruby and Java. Along the way he implemented SAML plugins for WordPress, Moodle, Joomla, Drupal, LimeSurvey, Matomo, OsTicket, Tiki Wiki and other applications.',
     'In 2021 he founded IAM Digital Services. After OneLogin became part of One Identity, the toolkits were transferred to him, and they now live in the SAML-Toolkits organization on GitHub.',
     'Alongside the company, Sixto has worked at Workato since 2022, first as a Senior Software Engineer and, since July 2024, as a Technical Program Manager.',
   ],
   timeline: [
-    { when: '2021 – today', role: 'Founder', org: 'IAM Digital Services SL', text: 'Consultancy for identity and access management. Commercial extensions for Magento, Matomo and LimeSurvey. Maintainer of the SAML toolkits.' },
+    { when: '2021 – today', role: 'Founder', org: 'IAM Digital Services SL', text: 'Consultancy for identity and access management. Commercial extensions for Magento, Matomo, LimeSurvey and OsTicket. Maintainer of the SAML toolkits.' },
     { when: '2024 – today', role: 'Technical Program Manager', org: 'Workato', text: 'Incident management and technology change management.' },
     { when: '2022 – 2024', role: 'Senior Software Engineer, Customer Centric Engineering', org: 'Workato', text: 'Resolved critical customer escalations for Product Engineering: root cause analysis, fixes and test cases, diagnostic tools and mentoring of the support team.' },
     { when: '2013 – 2020', role: 'Lead toolkit developer, SAML engineer', org: 'OneLogin', text: 'Author and lead developer of the SAML toolkits. Consultant for SAML and OpenID Connect integrations.' },

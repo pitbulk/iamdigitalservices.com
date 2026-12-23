@@ -39,6 +39,42 @@
     if (mq.addEventListener) mq.addEventListener('change', follow);
   }
 
+  /* ---------- headline: the platform name is deleted and the next one typed, in turn */
+  var rot = document.querySelector('.rot[data-words]');
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (rot && !still) {
+    var words = rot.getAttribute('data-words').split('|');
+    var word = rot.querySelector('.rot-w');
+    // Screen readers get the whole list once, not every keystroke.
+    var said = document.createElement('span');
+    said.className = 'vh';
+    said.textContent = words.slice(0, -1).join(', ') + ' and ' + words[words.length - 1];
+    rot.parentNode.insertBefore(said, rot);
+    rot.setAttribute('aria-hidden', 'true');
+    var caret = document.createElement('span');
+    caret.className = 'rot-caret';
+    rot.appendChild(caret);
+    // Type only while the headline is on screen and the tab is visible.
+    var seen = true;
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; }).observe(rot);
+    var at = 0;
+    var later = function (fn, ms) { setTimeout(function wait() { if (seen && !document.hidden) fn(); else setTimeout(wait, 500); }, ms); };
+    var next = function () {
+      var text = words[at = (at + 1) % words.length];
+      rot.classList.add('busy');
+      (function erase() {
+        if (word.textContent) { word.textContent = word.textContent.slice(0, -1); return setTimeout(erase, 45); }
+        var n = 0;
+        setTimeout(function type() {
+          if (n < text.length) { word.textContent = text.slice(0, ++n); return setTimeout(type, 85); }
+          rot.classList.remove('busy');
+          later(next, 2200);
+        }, 260);
+      })();
+    };
+    later(next, 2200);
+  }
+
   /* ---------- mobile menu */
   var navBtn = document.querySelector('.nav-toggle');
   var nav = document.getElementById('nav');

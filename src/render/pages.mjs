@@ -15,6 +15,11 @@ const cards = (items, cls = '') => `<div class="grid cards ${cls}">${join(items,
 
 /* ================================================================== Home */
 
+// The platform in the headline is typed over in turn (site.js). The page itself says Magento, and the
+// word sits on a line of its own so the rest of the headline never rewraps while it changes.
+const HERO_PLATFORMS = ['Magento', 'WordPress', 'Moodle', 'Matomo', 'LimeSurvey', 'TikiWiki', 'OsTicket'];
+const rotator = `<span class="rot-line"><span class="rot" data-words="${esc(HERO_PLATFORMS.join('|'))}"><span class="rot-w hl">${HERO_PLATFORMS[0]}</span></span>,</span>`;
+
 function hero() {
   const term = `<div class="hero-visual v-terminal term" role="img" aria-label="Console showing a sign-in being verified: signature valid, audience matches, not replayed, user provisioned, event logged.">
 <div class="term-bar"><i></i><i></i><i></i><span>iam ~ verify</span></div>
@@ -32,8 +37,8 @@ function hero() {
 <li><b>Compliance</b><span>GDPR and PCI DSS evidence</span></li></ul></div>`;
   return `<section class="hero"><div class="wrap hero-grid">
 <div><p class="pill">SAML · OpenID Connect · SCIM · Passkeys</p>
-<h1>Secure <span class="hl">sign-in</span> for Magento, from the maintainer of the SAML toolkits</h1>
-<p class="lead">${esc(c.company.legal)} maintains the SAML toolkits for PHP, Python and Ruby, and builds single sign-on, passkeys, provisioning and audit-ready controls for Magento, Matomo and LimeSurvey.</p>
+<h1>Secure <span class="hl">sign-in</span> for ${rotator} from the maintainer of the SAML toolkits</h1>
+<p class="lead">${esc(c.company.legal)} maintains the SAML toolkits for PHP, Python and Ruby, and builds single sign-on, passkeys, provisioning and audit-ready controls for Magento, Matomo, LimeSurvey and OsTicket.</p>
 <p class="actions"><a class="btn" href="/products/">Explore the products</a> <a class="btn ghost" href="${mailto('Enquiry')}">Talk to an engineer</a></p></div>
 ${panel}${term}
 </div></section>`;
@@ -92,6 +97,7 @@ const filters = [
   ['magento', 'Magento'],
   ['matomo', 'Matomo'],
   ['limesurvey', 'LimeSurvey'],
+  ['osticket', 'OsTicket'],
   ['open', 'Open source'],
 ];
 
@@ -103,12 +109,12 @@ export function products() {
   const nC = commercial.length;
   const nO = openSource.length;
   const body = [
-    pageHead({ kicker: 'Products', title: 'Identity and security extensions', lead: 'Commercial extensions for Magento, Matomo and LimeSurvey, and the open source SAML toolkits and plugins we publish. Pick one to see its features, videos, documentation and where to get it.' }),
+    pageHead({ kicker: 'Products', title: 'Identity and security extensions', lead: 'Commercial extensions for Magento, Matomo, LimeSurvey and OsTicket, and the open source SAML toolkits and plugins we publish. Pick one to see its features, videos, documentation and where to get it.' }),
     `<section class="sec sec-catalogue"><div class="wrap">
 <div class="filters" role="group" aria-label="Filter the products" hidden>${join(filters, ([k, l], i) => `<button type="button" data-filter="${k}" aria-pressed="${i === 0}">${esc(l)}</button>`)}</div>
 <div class="suite-strip"><span>Magento identity suite:</span>${join(landings, (l) => { const logo = bySlug[l.products[0]]?.logo; return `<a href="/${l.slug}/">${logo ? `<img src="${logo}" alt="" width="20" height="20">` : icon(l.icon)}${esc(l.menu)}</a>`; })}</div>
 <div class="catalogue-part" id="commercial" data-part="commercial"><header class="sec-head"><p class="kicker">Commercial · ${nC} products</p><h2>Extensions with support</h2><p class="lead">Licensed products with documentation, updates and direct support from the author. Magento extensions are a one-time purchase on the Adobe Commerce Marketplace.</p></header>
-${group('magento', byPlatform(commercial, 'magento'))}${group('matomo', byPlatform(commercial, 'matomo'))}${group('limesurvey', byPlatform(commercial, 'limesurvey'))}</div>
+${group('magento', byPlatform(commercial, 'magento'))}${group('matomo', byPlatform(commercial, 'matomo'))}${group('limesurvey', byPlatform(commercial, 'limesurvey'))}${group('osticket', byPlatform(commercial, 'osticket'))}</div>
 <div class="catalogue-part" id="open-source" data-part="open"><header class="sec-head"><p class="kicker">Open source · ${nO} projects</p><h2>Toolkits and plugins</h2><p class="lead">Free software we wrote and maintain for the community. The toolkits live in the <a href="${c.company.github}" rel="noopener">SAML-Toolkits</a> organization on GitHub.</p></header>
 ${group('toolkit', byPlatform(openSource, 'toolkit'))}${group('plugin', byPlatform(openSource, 'plugin'))}
 <p class="note">${esc(c.statsNote)} Stars as shown on GitHub in December 2026. <a href="${c.company.sponsor}" rel="noopener">Sponsor the toolkits</a>.</p>${logoNote}</div>
@@ -118,8 +124,8 @@ ${group('toolkit', byPlatform(openSource, 'toolkit'))}${group('plugin', byPlatfo
   ].join('\n');
   return {
     path: '/products/', id: 'products', section: 'products',
-    title: 'Magento, Matomo and LimeSurvey SSO extensions and SAML toolkits',
-    desc: 'SSO extensions for Magento, Matomo and LimeSurvey (SAML, OpenID Connect, SCIM, passkeys) and the open source SAML toolkits for PHP, Python and Ruby.',
+    title: 'Magento, Matomo, LimeSurvey and OsTicket SSO, and SAML toolkits',
+    desc: 'SSO extensions for Magento, Matomo, LimeSurvey and OsTicket (SAML, OpenID Connect, SCIM, passkeys) and the open source SAML toolkits for PHP, Python and Ruby.',
     pageType: 'CollectionPage',
     crumbs: [['Home', '/'], ['Products', '/products/']],
     schema: [seo.itemList({ path: '/products/' }, allProducts.map((p) => [p.name, productUrl(p)]))],
@@ -144,6 +150,7 @@ export function product(p) {
     p.version ? ['Marketplace version', p.version] : null,
     p.release ? ['Latest release', p.release] : null,
     p.stars ? ['GitHub stars', p.stars] : null,
+    p.installs ? ['Active installations', p.installs] : null,
     p.downloads ? ['Downloads', p.downloads] : null,
     p.licenseName ? ['License', p.licenseName] : null,
     p.rating ? ['Rating', p.rating] : null,

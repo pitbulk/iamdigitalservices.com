@@ -28,7 +28,7 @@ export function priceLabel(p) {
 export function productCard(p) {
   const open = p.platform === 'toolkit' || p.platform === 'plugin';
   const meta = open
-    ? `<span class="card-meta">${esc(p.lang || '')}${p.stars ? ` · ★ ${esc(p.stars)}` : ''}${p.downloads ? ` · ${esc(p.downloads)} downloads` : ''}</span>`
+    ? `<span class="card-meta">${esc(p.lang || '')}${p.stars ? ` · ★ ${esc(p.stars)}` : ''}${p.installs ? ` · ${esc(p.installs)} installs` : ''}${p.downloads ? ` · ${esc(p.downloads)} downloads` : ''}</span>`
     : `<span class="card-price">${priceLabel(p)}</span>`;
   return `<a class="pcard" href="${productUrl(p)}" data-platform="${[p.platform, ...(p.also || [])].join(' ')}" data-kind="${open ? 'open' : 'commercial'}">
 <span class="pcard-top">${productIcon(p)}${statusBadge(p)}</span>

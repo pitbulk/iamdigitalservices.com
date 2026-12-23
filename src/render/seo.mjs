@@ -21,7 +21,7 @@ export const organization = () => ({
   founder: { '@type': 'Person', '@id': `${site.url}/about/#person`, name: founder.fullName },
   address: { '@type': 'PostalAddress', addressLocality: 'Sevilla', addressCountry: 'ES' },
   description: company.intro,
-  knowsAbout: ['Identity and access management', 'Single sign-on', 'SAML 2.0', 'OpenID Connect', 'OAuth 2.0', 'SCIM 2.0', 'Passkeys', 'WebAuthn', 'FIDO2', 'Magento', 'Adobe Commerce', 'Matomo', 'LimeSurvey', 'GDPR', 'PCI DSS'],
+  knowsAbout: ['Identity and access management', 'Single sign-on', 'SAML 2.0', 'OpenID Connect', 'OAuth 2.0', 'SCIM 2.0', 'Passkeys', 'WebAuthn', 'FIDO2', 'Magento', 'Adobe Commerce', 'Matomo', 'LimeSurvey', 'OsTicket', 'GDPR', 'PCI DSS'],
   contactPoint: { '@type': 'ContactPoint', contactType: 'sales and support', email: company.email, availableLanguage: ['English', 'Spanish'] },
   sameAs: [company.github, company.youtube, company.marketplace, 'https://plugins.matomo.org/LoginSaml', company.linkedin],
 });

@@ -116,6 +116,12 @@ a:hover .more .i{transform:translateX(3px)}
 [data-theme="terminal"] .hero{background:radial-gradient(60rem 30rem at 85% 0,rgba(74,222,128,.13),transparent 60%)}
 [data-theme="terminal"] .hl{color:var(--accent)}
 .hl{white-space:nowrap}
+/* headline platform, typed over in turn by site.js */
+.rot-line{display:block}
+.rot-caret{display:inline-block;width:.07em;height:.95em;margin-left:.04em;vertical-align:-.1em;background:var(--accent);animation:caret 1s steps(1) infinite}
+.rot.busy .rot-caret{animation:none}
+@keyframes caret{50%{opacity:0}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 [data-theme="halo"] .v-terminal,[data-theme="terminal"] .v-halo{display:none}
 .panel{background:var(--card);border-radius:26px;padding:1.75rem;box-shadow:0 40px 80px -40px rgba(23,26,43,.35)}
 .panel-title{font-weight:800;margin-bottom:.75rem}

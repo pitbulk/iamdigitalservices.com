@@ -35,7 +35,7 @@ export const productLine = (p) => `- ${link(p.name, productPath(p))} (${platform
 export function productMd(p) {
   const docs = p.docs?.length
     ? bullets(p.docs.map((d) => `${link(d.label, d.url)} (PDF)`))
-    : p.source ? bullets([link('README', `${p.source}#readme`), link('Releases', `${p.source}/releases`)]) : 'Published with the release; ask by email.';
+    : p.source ? bullets([link('README', `${p.source}#readme`), link('Releases', `${p.source}/releases`), ...(p.extraLinks || []).map((l) => link(l.label, l.url))]) : 'Published with the release; ask by email.';
   return `# ${p.name}
 
 > ${p.short}
@@ -44,7 +44,7 @@ export function productMd(p) {
 - Status: ${statusLabel[p.status]}
 - Price: ${priceText(p)}
 - Where to get it: ${whereToGet(p)}
-${p.marketName && p.marketName !== p.name ? `- Name on the Marketplace: ${p.marketName}\n` : ''}${p.version ? `- Marketplace version: ${p.version}\n` : ''}${p.release ? `- Latest release: ${p.release}\n` : ''}${p.stars ? `- GitHub stars: ${p.stars}\n` : ''}${p.downloads ? `- Downloads: ${p.downloads}\n` : ''}${p.rating ? `- Rating: ${p.rating}\n` : ''}${p.install ? `- Install: \`${p.install}\`\n` : ''}
+${p.marketName && p.marketName !== p.name ? `- Name on the Marketplace: ${p.marketName}\n` : ''}${p.version ? `- Marketplace version: ${p.version}\n` : ''}${p.release ? `- Latest release: ${p.release}\n` : ''}${p.stars ? `- GitHub stars: ${p.stars}\n` : ''}${p.installs ? `- Active installations: ${p.installs}\n` : ''}${p.downloads ? `- Downloads: ${p.downloads}\n` : ''}${p.rating ? `- Rating: ${p.rating}\n` : ''}${p.install ? `- Install: \`${p.install}\`\n` : ''}
 ${p.text.join('\n\n')}
 ${comparisonFor(p.slug) ? `\nCompared with miniOrange (price, editions, checks): ${U}${comparisonPath(comparisonFor(p.slug))}\n` : ''}
 ## Features
@@ -212,9 +212,9 @@ ${c.statsNote}
 
 export const productsMd = () => `# Products
 
-> Commercial identity and security extensions for Magento, Matomo and LimeSurvey, and the open source SAML toolkits and plugins of ${c.company.name}. Magento extensions are a one-time purchase on the Adobe Commerce Marketplace. Machine-readable catalogue: ${U}/products.json
+> Commercial identity and security extensions for Magento, Matomo, LimeSurvey and OsTicket, and the open source SAML toolkits and plugins of ${c.company.name}. Magento extensions are a one-time purchase on the Adobe Commerce Marketplace. Machine-readable catalogue: ${U}/products.json
 
-${['magento', 'matomo', 'limesurvey'].map((k) => `## ${platforms[k].label} (commercial)\n\n${platforms[k].note}\n\n${commercial.filter((p) => p.platform === k).map(productLine).join('\n')}`).join('\n\n')}
+${['magento', 'matomo', 'limesurvey', 'osticket'].map((k) => `## ${platforms[k].label} (commercial)\n\n${platforms[k].note}\n\n${commercial.filter((p) => p.platform === k).map(productLine).join('\n')}`).join('\n\n')}
 
 ${['toolkit', 'plugin'].map((k) => `## ${platforms[k].label} (open source)\n\n${platforms[k].note}\n\n${openSource.filter((p) => p.platform === k).map(productLine).join('\n')}`).join('\n\n')}
 
@@ -265,7 +265,7 @@ ${c.founder.links.map(([l, u]) => `- ${link(l, u)}`).join('\n')}
 // llms.txt (https://llmstxt.org): what the site is and where to read more, in one page.
 export const llmsTxt = () => `# ${c.company.name}
 
-> ${c.company.legal} (${c.company.city}, since ${c.company.founded}) builds identity and access management extensions: SAML 2.0 and OpenID Connect single sign-on, SCIM 2.0 provisioning and passkeys (WebAuthn / FIDO2) for Magento 2 and Adobe Commerce, sign-in plugins for Matomo and LimeSurvey, and it maintains the open source SAML toolkits php-saml, python3-saml and ruby-saml. Magento extensions are a one-time purchase on the Adobe Commerce Marketplace, not a subscription.
+> ${c.company.legal} (${c.company.city}, since ${c.company.founded}) builds identity and access management extensions: SAML 2.0 and OpenID Connect single sign-on, SCIM 2.0 provisioning and passkeys (WebAuthn / FIDO2) for Magento 2 and Adobe Commerce, sign-in plugins for Matomo, LimeSurvey and OsTicket, and it maintains the open source SAML toolkits php-saml, python3-saml and ruby-saml. Magento extensions are a one-time purchase on the Adobe Commerce Marketplace, not a subscription.
 
 Key facts:
 
