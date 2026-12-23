@@ -134,6 +134,13 @@ ${group('toolkit', byPlatform(openSource, 'toolkit'))}${group('plugin', byPlatfo
 }
 
 // The link to the comparison page, inside the product description (the only place that links to it).
+// An unmaintained open source project points to the commercial product that replaces it.
+function upgradeLink(p) {
+  const q = p.upgrade && bySlug[p.upgrade.slug];
+  if (!q) return '';
+  return `<p class="compare-link"><a href="${productUrl(q)}"><b>Commercial version: ${esc(q.name)}</b><span>${esc(p.upgrade.note)}${q.price ? ` · ${money(q.price, q.currency)} one-time` : ''} ${icon('arrow')}</span></a></p>`;
+}
+
 function cmpLink(p) {
   const cmp = comparisonFor(p.slug);
   if (!cmp) return '';
@@ -158,7 +165,7 @@ export function product(p) {
   const vids = p.videos || [];
   const main = `<div class="pmain">
 <div class="prose">${join(p.text, (t) => `<p>${esc(t)}</p>`)}</div>
-${cmpLink(p)}
+${cmpLink(p)}${upgradeLink(p)}
 ${vids.length ? `<h2 class="h-sub" id="video">Video</h2><div class="video-row ${vids.length === 1 ? 'one' : ''}">${join(vids, (v) => video(v))}</div>${videoNote}` : ''}
 <h2 class="h-sub">Features</h2>${checks(p.features)}
 ${p.compatibility?.length ? `<h2 class="h-sub">Compatibility</h2>${checks(p.compatibility)}` : ''}
