@@ -16,7 +16,7 @@ const productPath = (p) => `/products/${p.slug}/`;
 const ytLine = (id) => `- ${link(videoById[id].title, `https://www.youtube.com/watch?v=${id}`)}: ${videoById[id].text}`;
 
 export function priceText(p) {
-  if (p.price) return `${money(p.price)} USD, one-time purchase${p.extras?.length ? ` (${p.extras.join('; ')})` : ''}`;
+  if (p.price) return `${money(p.price, p.currency)} ${p.currency || 'USD'}, one-time purchase${p.store ? ` on the ${p.store}` : ''}${p.extras?.length ? ` (${p.extras.join('; ')})` : ''}`;
   if (isOpen(p)) return `Free, open source${p.licenseName ? ` (${p.licenseName})` : ''}`;
   if (p.priceNote) return p.priceNote;
   if (p.status === 'soon') return 'Coming soon to the Adobe Commerce Marketplace; early access by email';
@@ -44,7 +44,7 @@ export function productMd(p) {
 - Status: ${statusLabel[p.status]}
 - Price: ${priceText(p)}
 - Where to get it: ${whereToGet(p)}
-${p.marketName && p.marketName !== p.name ? `- Name on the Marketplace: ${p.marketName}\n` : ''}${p.version ? `- Marketplace version: ${p.version}\n` : ''}${p.release ? `- Latest release: ${p.release}\n` : ''}${p.stars ? `- GitHub stars: ${p.stars}\n` : ''}${p.installs ? `- Active installations: ${p.installs}\n` : ''}${p.downloads ? `- Downloads: ${p.downloads}\n` : ''}${p.rating ? `- Rating: ${p.rating}\n` : ''}${p.install ? `- Install: \`${p.install}\`\n` : ''}
+${p.marketName && p.marketName !== p.name ? `- Name on the ${p.store || 'Marketplace'}: ${p.marketName}\n` : ''}${p.version ? `- Marketplace version: ${p.version}\n` : ''}${p.release ? `- Latest release: ${p.release}\n` : ''}${p.stars ? `- GitHub stars: ${p.stars}\n` : ''}${p.installs ? `- Active installations: ${p.installs}\n` : ''}${p.downloads ? `- Downloads: ${p.downloads}\n` : ''}${p.rating ? `- Rating: ${p.rating}\n` : ''}${p.install ? `- Install: \`${p.install}\`\n` : ''}
 ${p.text.join('\n\n')}
 ${comparisonFor(p.slug) ? `\nCompared with miniOrange (price, editions, checks): ${U}${comparisonPath(comparisonFor(p.slug))}\n` : ''}
 ## Features
@@ -212,7 +212,7 @@ ${c.statsNote}
 
 export const productsMd = () => `# Products
 
-> Commercial identity and security extensions for Magento, Matomo, LimeSurvey and OsTicket, and the open source SAML toolkits and plugins of ${c.company.name}. Magento extensions are a one-time purchase on the Adobe Commerce Marketplace. Machine-readable catalogue: ${U}/products.json
+> Commercial identity and security extensions for Magento, Matomo, LimeSurvey and OsTicket, and the open source SAML toolkits and plugins of ${c.company.name}. Magento extensions are a one-time purchase on the Adobe Commerce Marketplace. Matomo plugins have a yearly license, sold by InnoCraft Ltd on the Matomo Marketplace. LimeSurvey plugins are a one-time purchase, sold by Survey Consulting. Machine-readable catalogue: ${U}/products.json
 
 ${['magento', 'matomo', 'limesurvey', 'osticket'].map((k) => `## ${platforms[k].label} (commercial)\n\n${platforms[k].note}\n\n${commercial.filter((p) => p.platform === k).map(productLine).join('\n')}`).join('\n\n')}
 

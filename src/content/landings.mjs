@@ -251,7 +251,7 @@ export const landings = [
       ['Do customers still have a password?', 'Yes. Passkeys are added on top of the regular sign-in. A customer who loses their device signs in with the password and adds a new passkey.'],
       ['Which devices work?', 'Touch ID and Face ID on Apple devices, Windows Hello, Android phones, password managers that store passkeys, and FIDO2 security keys.'],
       ['Which Magento versions?', 'Magento Open Source, Adobe Commerce and Mage-OS 2.4.7 and later, with PHP 8.2 to 8.5.'],
-      ['Does it replace Magento two-factor authentication?', 'Only if you want: keep both, let a passkey with biometrics or PIN count as both factors, or use the passkey as the second factor with the add-on.'],
+      ['Does it replace Magento two-factor authentication?', 'Only if you want: keep both, let a passkey with biometrics or PIN count as both factors, or use the passkey as the second factor with the free, open source add-on.'],
     ],
     products: ['magento-passkeys', 'magento-passkey-2fa', 'magento-passwordless-admin-verification'],
   },

@@ -7,7 +7,7 @@ export const ext = (url) => (isExternal(url) ? ' rel="noopener" target="_blank"'
 export const mailto = (subject) => `mailto:${company.email}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}`;
 // Non-breaking hyphens, so a headline never breaks inside "sign-in".
 export const nbh = (s) => s.replace(/(\w)-(\w)/g, '$1\u2011$2');
-export const money = (n) => `$${n.toLocaleString('en-US')}`;
+export const money = (n, currency = 'USD') => `${currency === 'EUR' ? '€' : '$'}${n.toLocaleString('en-US')}`;
 export const pad = (n) => String(n).padStart(2, '0');
 export const join = (list, fn) => list.map(fn).join('');
 

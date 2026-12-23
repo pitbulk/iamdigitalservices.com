@@ -47,7 +47,7 @@ writeFileSync(join(out, 'products.json'), `${JSON.stringify({
   products: allProducts.map((p) => ({
     slug: p.slug, name: p.name, marketplaceName: p.marketName, url: `${site.url}/products/${p.slug}/`, markdown: `${site.url}/products/${p.slug}/index.md`,
     platform: platforms[p.platform].label, kind: isOpen(p) ? 'open source' : 'commercial', status: statusLabel[p.status],
-    price: p.price ?? (isOpen(p) ? 0 : null), currency: p.price || isOpen(p) ? 'USD' : null, pricing: priceText(p),
+    price: p.price ?? (isOpen(p) ? 0 : null), currency: p.price ? p.currency || 'USD' : isOpen(p) ? 'USD' : null, pricing: priceText(p),
     buyUrl: p.buy?.url ?? null, sourceUrl: p.source ?? null, install: p.install ?? null, version: p.version ?? p.release ?? null,
     summary: p.short, features: p.features, compatibility: p.compatibility ?? [], license: p.license ?? p.licenseName ?? null,
     documentation: (p.docs || []).map((d) => ({ title: d.label, url: d.url, format: d.kind })),

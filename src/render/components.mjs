@@ -17,7 +17,7 @@ export function productIcon(p, { big = false, alt = '' } = {}) {
 export const statusBadge = (p) => `<span class="badge st-${p.status}">${esc(statusLabel[p.status])}</span>`;
 
 export function priceLabel(p) {
-  if (p.price) return `${money(p.price)} <small>one-time</small>`;
+  if (p.price) return `${money(p.price, p.currency)} <small>one-time</small>`;
   if (p.status === 'soon') return 'Coming soon';
   if (p.status === 'request') return 'On request';
   if (p.platform === 'matomo') return 'Matomo Marketplace';
@@ -54,7 +54,7 @@ export const videoNote = '<p class="note">Videos play from YouTube (youtube-noco
 
 export function docsList(p) {
   if (p.docs?.length) {
-    return `<ul class="doclist">${join(p.docs, (d) => `<li><a href="${d.url}"${ext(d.url)}>${icon('pdf')}<span><b>${esc(d.label)}</b><small>${esc(d.kind)} · Adobe Commerce Marketplace</small></span></a></li>`)}</ul>`;
+    return `<ul class="doclist">${join(p.docs, (d) => `<li><a href="${d.url}"${ext(d.url)}>${icon('pdf')}<span><b>${esc(d.label)}</b><small>${esc(d.kind)} · ${esc(d.from || 'Adobe Commerce Marketplace')}</small></span></a></li>`)}</ul>`;
   }
   if (p.source) {
     const links = [
@@ -83,7 +83,7 @@ export function buyActions(p, { landing = true } = {}) {
 export function priceBox(p) {
   const open = p.platform === 'toolkit' || p.platform === 'plugin';
   let head;
-  if (p.price) head = `<p class="price"><b>${money(p.price)}</b><span>${esc(p.priceNote || 'One-time purchase')}</span></p>`;
+  if (p.price) head = `<p class="price"><b>${money(p.price, p.currency)}</b><span>${esc(p.priceNote || 'One-time purchase')}</span></p>`;
   else if (open) head = `<p class="price"><b>Free</b><span>Open source${p.licenseName ? `, ${esc(p.licenseName)} license` : ''}</span></p>`;
   else if (p.priceNote) head = `<p class="price"><span>${esc(p.priceNote)}</span></p>`;
   else if (p.status === 'soon') head = '<p class="price"><b>Coming soon</b><span>Built and tested; being submitted to the Marketplace</span></p>';

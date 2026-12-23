@@ -58,7 +58,7 @@ ${logo ? `<div class="badge logo${tile ? ' tile' : ''}"><img src="${dataUrl(logo
 const logo = (size) => `<!doctype html><html><head><style>*{margin:0}body{width:${size}px;height:${size}px;display:grid;place-items:center;
 background:linear-gradient(135deg,#4f46e5,#0d9488)}.mark{width:64%;height:64%;background:#fff;${maskCss}}</style></head><body><span class="mark"></span></body></html>`;
 
-const chipOf = (p) => (p.price ? `${money(p.price)} · one-time` : p.source ? 'Open source' : p.status === 'soon' ? 'Coming soon' : p.platform === 'matomo' && p.buy ? 'Matomo Marketplace' : 'On request');
+const chipOf = (p) => (p.price ? `${money(p.price, p.currency)} · one-time` : p.source ? 'Open source' : p.status === 'soon' ? 'Coming soon' : p.platform === 'matomo' && p.buy ? 'Matomo Marketplace' : 'On request');
 const jobs = [
   { file: 'static/og/default.png', w: 1200, h: 630, html: card({ kicker: 'Identity · Security · Compliance', title: 'Secure sign-in for Magento, from the maintainer of the SAML toolkits', sub: 'SAML and OpenID Connect SSO, SCIM provisioning and passkeys. php-saml, python3-saml, ruby-saml.', chip: 'Pay once, own it' }) },
   ...landings.map((l) => ({ file: `static/og/${l.slug}.png`, w: 1200, h: 630, html: card({ kicker: l.kicker, title: l.h1, sub: null, chip: l.price.from ? `From ${money(l.price.from)} · one-time` : 'Coming soon', iconName: l.icon, logo: bySlug[l.products[0]]?.logo }) })),

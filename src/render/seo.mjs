@@ -92,7 +92,7 @@ export const software = (p, path, platformLabel) => {
     image: p.logo ? [`${site.url}/og/${p.slug}.png`, abs(p.logo)] : `${site.url}/og/${p.slug}.png`,
   };
   if (p.price) {
-    node.offers = { '@type': 'Offer', price: String(p.price), priceCurrency: 'USD', availability: availability[p.status], url: p.buy?.url, seller: { '@id': ORG }, category: 'One-time purchase' };
+    node.offers = { '@type': 'Offer', price: String(p.price), priceCurrency: p.currency || 'USD', availability: availability[p.status], url: p.buy?.url, seller: { '@id': ORG }, category: 'One-time purchase' };
   } else if (open) {
     node.offers = { '@type': 'Offer', price: '0', priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: p.source };
     node.license = p.licenseName ? `https://spdx.org/licenses/${p.licenseName}.html` : undefined;

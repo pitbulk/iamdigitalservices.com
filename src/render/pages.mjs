@@ -113,7 +113,7 @@ export function products() {
     `<section class="sec sec-catalogue"><div class="wrap">
 <div class="filters" role="group" aria-label="Filter the products" hidden>${join(filters, ([k, l], i) => `<button type="button" data-filter="${k}" aria-pressed="${i === 0}">${esc(l)}</button>`)}</div>
 <div class="suite-strip"><span>Magento identity suite:</span>${join(landings, (l) => { const logo = bySlug[l.products[0]]?.logo; return `<a href="/${l.slug}/">${logo ? `<img src="${logo}" alt="" width="20" height="20">` : icon(l.icon)}${esc(l.menu)}</a>`; })}</div>
-<div class="catalogue-part" id="commercial" data-part="commercial"><header class="sec-head"><p class="kicker">Commercial · ${nC} products</p><h2>Extensions with support</h2><p class="lead">Licensed products with documentation, updates and direct support from the author. Magento extensions are a one-time purchase on the Adobe Commerce Marketplace.</p></header>
+<div class="catalogue-part" id="commercial" data-part="commercial"><header class="sec-head"><p class="kicker">Commercial · ${nC} products</p><h2>Extensions with support</h2><p class="lead">Licensed products with documentation, updates and direct support from the author. Magento extensions are a one-time purchase on the Adobe Commerce Marketplace. Matomo plugins have a yearly license, sold by InnoCraft Ltd on the Matomo Marketplace. LimeSurvey plugins are a one-time purchase, sold by Survey Consulting.</p></header>
 ${group('magento', byPlatform(commercial, 'magento'))}${group('matomo', byPlatform(commercial, 'matomo'))}${group('limesurvey', byPlatform(commercial, 'limesurvey'))}${group('osticket', byPlatform(commercial, 'osticket'))}</div>
 <div class="catalogue-part" id="open-source" data-part="open"><header class="sec-head"><p class="kicker">Open source · ${nO} projects</p><h2>Toolkits and plugins</h2><p class="lead">Free software we wrote and maintain for the community. The toolkits live in the <a href="${c.company.github}" rel="noopener">SAML-Toolkits</a> organization on GitHub.</p></header>
 ${group('toolkit', byPlatform(openSource, 'toolkit'))}${group('plugin', byPlatform(openSource, 'plugin'))}
@@ -146,7 +146,7 @@ export function product(p) {
   const glance = [
     ['Platform', open ? `${platformLabel(p)}${p.lang ? ` · ${p.lang}` : ''}` : platformLabel(p)],
     ['Status', statusLabel[p.status]],
-    p.marketName && p.marketName !== p.name ? ['Marketplace name', p.marketName] : null,
+    p.marketName && p.marketName !== p.name ? [p.store ? `Name on the ${p.store}` : 'Marketplace name', p.marketName] : null,
     p.version ? ['Marketplace version', p.version] : null,
     p.release ? ['Latest release', p.release] : null,
     p.stars ? ['GitHub stars', p.stars] : null,
