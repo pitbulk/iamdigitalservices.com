@@ -386,6 +386,41 @@ export const commercial = [
     related: ['matomo-login-saml', 'matomo-login-oidc'],
     tags: ['WebAuthn', '2FA'],
   },
+  {
+    slug: 'matomo-warehouse-export',
+    seoTitle: 'Matomo raw data export to your data warehouse',
+    name: 'Warehouse Export for Matomo',
+    platform: 'matomo',
+    icon: 'plug',
+    status: 'soon',
+    short: 'Copies the raw data of Matomo to your own data warehouse, data lake or reporting tool every day: visits, page views, events, goals and orders.',
+    text: [
+      'Matomo shows reports. Warehouse Export gives you the data behind them: one row per visit and one row per page view, event, goal and order, with readable names. Query it with SQL, join it with your sales or CRM data, and keep it for as long as you need.',
+      'Each day is exported by itself when it is over. If a day changes later, it is exported again and replaces the old one, so there are no duplicates. Visits that you delete with the GDPR tools of Matomo are deleted from the exported data too.',
+      'The base plugin writes to PostgreSQL, MySQL and MariaDB. A connector plugin adds each of the other systems, and you can use several at the same time.',
+    ],
+    features: [
+      'One row per visit and one row per action, ready for SQL and reporting tools',
+      'Whole days, exported by the scheduled tasks of Matomo; days that change later are replaced',
+      'Older data exported by date range',
+      'You choose the websites, tables and columns; columns with personal data are off by default',
+      'If Matomo stores the consent of a visitor, only visits with consent are exported (optional)',
+      'GDPR deletions passed on to the exported data',
+      'Several connections at the same time, also of one type, each with its own websites if you like',
+      'Files as compressed JSON or Parquet',
+      'A dbt project with ready-made report tables',
+      'Copies of the log tables of Matomo, and the tables of premium plugins such as Form Analytics, as an option',
+      'Connection test before anything is saved, retries, and an email when something fails',
+      'A check that compares the exported data with Matomo and repairs differences',
+      'Passwords and keys stored encrypted',
+      'Command line for status, backfill, checks and deletions',
+    ],
+    compatibility: ['Matomo 6 On-Premise', 'PHP 8.1 or later', 'MySQL 8 or MariaDB as the database of Matomo'],
+    buy: null,
+    connections: true,
+    related: ['matomo-login-saml', 'matomo-login-oidc', 'matomo-login-passkey'],
+    tags: ['Raw data', 'Data warehouse', 'GDPR'],
+  },
   /* ------------------------------------------------------------ LimeSurvey */
   {
     slug: 'limesurvey-authsaml2',
@@ -759,6 +794,7 @@ const logos = {
   'magento-passwordless-admin-verification': '/assets/icons/magento-passwordless-admin-verification.svg',
   'magento-iam-security': '/assets/icons/magento-iam-security.svg',
   'magento-iam-gdpr': '/assets/icons/magento-iam-gdpr.svg',
+  'matomo-warehouse-export': '/assets/icons/matomo-warehouse-export.svg',
 };
 // The open source projects show the logo of the language or the application they are for, from its
 // own site or repository (see README, "Product icons"). They sit on a white tile (logoTile), except

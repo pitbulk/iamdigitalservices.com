@@ -287,6 +287,12 @@ a:hover .more .i{transform:translateX(3px)}
 .proof-row span{color:var(--muted);font-size:.9rem;font-weight:700}
 .proof-row b{font-family:var(--head);font-size:1.25rem;color:var(--ok)}
 /* Comparison pages */
+.conn-list{display:grid;gap:1.25rem 2rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));margin:0}
+.conn-list dt{font-weight:700;margin-bottom:.35rem}
+.conn-list dd{margin:0}
+.conn-list ul{list-style:none;margin:0;padding:0;display:grid;gap:.25rem;color:var(--muted)}
+.conn-list small,.vcard h3 small{font-size:.78rem;font-weight:700;color:var(--accent);margin-left:.35rem}
+.vcard h3{margin:.8rem 0 0}
 .compare-link{margin:1.25rem 0 0}
 .compare-link a{display:grid;gap:.2rem;padding:1rem 1.25rem;border-radius:var(--radius-sm);background:var(--soft);text-decoration:none;color:var(--fg);border-left:3px solid var(--accent)}
 .compare-link span{display:inline-flex;gap:.35rem;align-items:center;color:var(--accent);font-weight:700;font-size:.92rem}

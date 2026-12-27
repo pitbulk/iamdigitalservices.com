@@ -6,9 +6,10 @@ import { allProducts, bySlug, commercial, openSource, platforms, statusLabel } f
 import { landings } from '../content/landings.mjs';
 import { CHECKED, CHECKED_ISO, COMPARE_PATH, compareIndex, comparisonFor, comparisonPath, comparisonScope, comparisons } from '../content/comparisons.mjs';
 import { videos } from '../content/videos.mjs';
+import { connectionGroups, connections, WAREHOUSE_DEMO, WAREHOUSE_SLUG, warehouseBase } from '../content/warehouse.mjs';
 import { nbh, breadcrumbs, checks, cta, esc, ext, icon, join, mailto, money, pad, pageHead, section, tags } from './html.mjs';
 import * as seo from './seo.mjs';
-import { buyActions, docsList, platformLabel, priceBox, productGrid, productIcon, productUrl, related, statusBadge, video, videoNote } from './components.mjs';
+import { buyActions, connectionList, docsList, platformLabel, priceBox, productGrid, productIcon, productUrl, related, statusBadge, video, videoNote } from './components.mjs';
 
 const cards = (items, cls = '') => `<div class="grid cards ${cls}">${join(items, (it, i) =>
   `<article class="card"><span class="num">${pad(i + 1)}</span><h3>${esc(it.title)}</h3><p>${esc(it.text)}</p>${tags(it.tags)}</article>`)}</div>`;
@@ -180,6 +181,7 @@ ${vids.length ? `<h2 class="h-sub" id="video">Video</h2><div class="video-row ${
 <h2 class="h-sub">Features</h2>${checks(p.features)}
 ${p.compatibility?.length ? `<h2 class="h-sub">Compatibility</h2>${checks(p.compatibility)}` : ''}
 ${p.license ? `<h2 class="h-sub">License</h2><p>${esc(p.license)}</p>` : ''}
+${connectionList(p)}
 </div>`;
   const aside = `<aside class="pside">${priceBox(p)}
 <div class="sidebox"><h2>At a glance</h2><dl class="glance">${join(glance, ([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`)}</dl></div>
@@ -366,6 +368,41 @@ export function compareHub() {
   };
 }
 
+/* ================================================================== Warehouse Export in action */
+
+// Every connection of Warehouse Export with its video. The videos are unlisted on YouTube, so they are only
+// embedded here: not in /videos/, the video sitemap or the structured data.
+export function warehouseDemo() {
+  const p = bySlug[WAREHOUSE_SLUG];
+  const crumbs = [['Home', '/'], ['Products', '/products/'], [p.name, productUrl(p)], ['See it in action', WAREHOUSE_DEMO]];
+  const b = warehouseBase;
+  const base = section('base', { kicker: 'The base plugin', title: b.name },
+    `<div class="hero-grid demo-base"><div class="prose">${join(b.text, (t) => `<p>${esc(t)}</p>`)}</div>${b.video ? `<div class="hero-video">${video(b.video, { title: `Matomo - ${b.name}`, eager: true })}</div>` : ''}</div>`);
+  const card = (x) => `<article class="vcard" id="${x.id}">${video(x.video, { title: `Matomo - Warehouse Export: ${x.name}` })}<h3>${esc(x.name)}${x.included ? ' <small>included</small>' : ''}</h3><p>${esc(x.text)}</p></article>`;
+  const shown = Object.entries(connectionGroups).map(([key, label]) => {
+    const list = connections.filter((x) => x.group === key && x.video);
+    return list.length ? section(`demo-${key}`, { kicker: 'Connections', title: label }, `<div class="video-grid">${join(list, card)}</div>`) : '';
+  });
+  const rest = connections.filter((x) => !x.video);
+  const more = rest.length ? section('more', { kicker: 'Connections', title: 'More connections' },
+    `<div class="grid cards cols-3">${join(rest, (x) => `<article class="card" id="${x.id}"><h3>${esc(x.name)}</h3><p>${esc(x.text)}</p></article>`)}</div>`) : '';
+  return {
+    path: WAREHOUSE_DEMO, id: 'warehouse', section: 'products',
+    title: 'Matomo Warehouse Export in action: videos',
+    desc: 'Watch Warehouse Export copy raw Matomo data to Snowflake, BigQuery, PostgreSQL, Databricks, Kafka, Power BI and more, one short video per connection.',
+    image: `/og/${WAREHOUSE_SLUG}.png`,
+    crumbs,
+    body: [
+      `<header class="page-head"><div class="wrap">${breadcrumbs(crumbs.slice(1))}
+<p class="kicker">${esc(p.name)}</p><h1>See it in action</h1><p class="lead">First the base plugin, then each connection: from an empty destination to the first query or report.</p>
+<p class="ph-meta">${statusBadge(p)}</p>${buyActions(p)}</div></header>`,
+      base, ...shown, more,
+      `<section class="sec"><div class="wrap">${videoNote}<p class="note">The accounts, addresses and IDs in the videos are examples. The names of other products belong to their owners.</p></div></section>`,
+      cta('Do you need another connection?', 'Tell us where your data should go. Write to the engineer who built the plugin.', `Question: ${p.name}`),
+    ].join('\n'),
+  };
+}
+
 /* ================================================================== Videos */
 
 export function videosPage() {
@@ -449,5 +486,5 @@ export function notFound() {
 }
 
 export const allPages = () => [
-  home(), products(), ...allProducts.map(product), ...landings.map(landing), ...comparisons.map(comparison), compareHub(), videosPage(), services(), about(), notFound(),
+  home(), products(), ...allProducts.map(product), ...landings.map(landing), ...comparisons.map(comparison), compareHub(), warehouseDemo(), videosPage(), services(), about(), notFound(),
 ];

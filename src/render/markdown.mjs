@@ -6,6 +6,7 @@ import { landings } from '../content/landings.mjs';
 import { CHECKED, COMPARE_PATH, compareIndex, comparisonFor, comparisonPath, comparisonScope, comparisons } from '../content/comparisons.mjs';
 import { GLANCE_COLS, glanceRows } from './pages.mjs';
 import { videos, videoById } from '../content/videos.mjs';
+import { connectionGroups, connections, WAREHOUSE_DEMO, WAREHOUSE_SLUG, warehouseBase } from '../content/warehouse.mjs';
 import { money } from './html.mjs';
 
 const U = c.site.url;
@@ -19,6 +20,7 @@ export function priceText(p) {
   if (p.price) return `${money(p.price, p.currency)} ${p.currency || 'USD'}, one-time purchase${p.store ? ` on the ${p.store}` : ''}${p.extras?.length ? ` (${p.extras.join('; ')})` : ''}`;
   if (isOpen(p)) return `Free, open source${p.licenseName ? ` (${p.licenseName})` : ''}`;
   if (p.priceNote) return p.priceNote;
+  if (p.status === 'soon' && p.platform === 'matomo') return 'Coming soon; early access by email';
   if (p.status === 'soon') return 'Coming soon to the Adobe Commerce Marketplace; early access by email';
   return 'Licensed directly by IAM Digital Services; ask for a quote';
 }
@@ -31,6 +33,23 @@ export function whereToGet(p) {
 
 // One line per product, for lists.
 export const productLine = (p) => `- ${link(p.name, productPath(p))} (${platforms[p.platform].label}, ${statusLabel[p.status].toLowerCase()}, ${priceText(p)}): ${p.short}`;
+
+// Warehouse Export: its connections by group, and the page with a video of each one.
+const connectionsMd = (videoLinks = false) => Object.entries(connectionGroups).map(([key, label]) => `## ${label}\n\n${connections.filter((x) => x.group === key).map((x) =>
+  `- **${x.name}**${x.included ? ' (included in the base plugin)' : ''}: ${x.text}${videoLinks && x.video ? ` ${link('Video', `https://www.youtube.com/watch?v=${x.video}`)}` : ''}`).join('\n')}`).join('\n\n');
+
+export const warehouseMd = () => `# Warehouse Export for Matomo: see it in action
+
+> The base plugin and every connection of ${link('Warehouse Export for Matomo', productPath(bySlug[WAREHOUSE_SLUG]))}, with a video of each one.
+
+## The base plugin
+
+${warehouseBase.text.join('\n\n')}
+${warehouseBase.video ? `\n${link('Video', `https://www.youtube.com/watch?v=${warehouseBase.video}`)}\n` : ''}
+${connectionsMd(true)}
+
+Contact: ${c.company.email}
+`;
 
 export function productMd(p) {
   const docs = p.docs?.length
@@ -50,7 +69,7 @@ ${p.requires ? `\nRequires${p.requires.any ? ' one of' : ''}: ${[...p.requires.s
 ## Features
 
 ${bullets(p.features)}
-${p.compatibility?.length ? `\n## Compatibility\n\n${bullets(p.compatibility)}\n` : ''}${p.license ? `\n## License\n\n${p.license}\n` : ''}
+${p.compatibility?.length ? `\n## Compatibility\n\n${bullets(p.compatibility)}\n` : ''}${p.license ? `\n## License\n\n${p.license}\n` : ''}${p.connections ? `\n${connectionsMd()}\n\n${link('See it in action', `${WAREHOUSE_DEMO}index.md`)}: every connection, with a video.\n` : ''}
 ## Documentation
 
 ${docs}
@@ -305,10 +324,10 @@ ${openSource.map((p) => `- ${link(p.name, `${productPath(p)}index.md`)} (${statu
 
 export const markdownFor = (page) => ({
   home: homeMd, products: productsMd, videos: videosMd, services: servicesMd, about: aboutMd,
-  product: () => productMd(page.ref), landing: () => landingMd(page.ref), comparison: () => comparisonMd(page.ref), compare: compareIndexMd,
+  product: () => productMd(page.ref), landing: () => landingMd(page.ref), comparison: () => comparisonMd(page.ref), compare: compareIndexMd, warehouse: warehouseMd,
 }[page.id]?.() ?? null);
 
 export const llmsFullTxt = () => [
   `# ${c.company.name}: full text of ${U}\n\n> Every page of the site in Markdown, for AI agents. Index: ${U}/llms.txt`,
-  homeMd(), ...landings.map(landingMd), compareIndexMd(), ...comparisons.map(comparisonMd), productsMd(), ...allProducts.map(productMd), videosMd(), servicesMd(), aboutMd(),
+  homeMd(), ...landings.map(landingMd), compareIndexMd(), ...comparisons.map(comparisonMd), productsMd(), ...allProducts.map(productMd), warehouseMd(), videosMd(), servicesMd(), aboutMd(),
 ].join('\n\n---\n\n');
