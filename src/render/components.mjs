@@ -1,6 +1,7 @@
 // Components used by several pages: product cards, videos, documentation lists, price boxes.
 import { bySlug, platforms, statusLabel } from '../content/products.mjs';
 import { videoById } from '../content/videos.mjs';
+import { connectionGroups, connections, WAREHOUSE_DEMO } from '../content/warehouse.mjs';
 import { esc, ext, icon, join, mailto, money, tags } from './html.mjs';
 
 export const productUrl = (p) => `/products/${p.slug}/`;
@@ -80,13 +81,23 @@ export function buyActions(p, { landing = true } = {}) {
   return `<p class="actions">${out.join(' ')}</p>`;
 }
 
+// The systems a product connects to, by group, and the link to the page that shows them working.
+export function connectionList(p) {
+  if (!p.connections) return '';
+  const groups = Object.entries(connectionGroups).map(([key, label]) => `<div><dt>${esc(label)}</dt><dd><ul>${join(connections.filter((x) => x.group === key), (x) =>
+    `<li>${esc(x.name)}${x.included ? ' <small>included</small>' : ''}</li>`)}</ul></dd></div>`);
+  return `<h2 class="h-sub" id="connections">Supported connections</h2><dl class="conn-list">${groups.join('')}</dl>
+<p class="note">“Included” works with the base plugin. The others are connector plugins that you add to it.</p>
+<p class="compare-link"><a href="${WAREHOUSE_DEMO}"><b>See it in action</b><span>Every connection, with a video ${icon('arrow')}</span></a></p>`;
+}
+
 export function priceBox(p) {
   const open = p.platform === 'toolkit' || p.platform === 'plugin';
   let head;
   if (p.price) head = `<p class="price"><b>${money(p.price, p.currency)}</b><span>${esc(p.priceNote || 'One-time purchase')}</span></p>`;
   else if (open) head = `<p class="price"><b>Free</b><span>Open source${p.licenseName ? `, ${esc(p.licenseName)} license` : ''}</span></p>`;
   else if (p.priceNote) head = `<p class="price"><span>${esc(p.priceNote)}</span></p>`;
-  else if (p.status === 'soon') head = '<p class="price"><b>Coming soon</b><span>Built and tested; being submitted to the Marketplace</span></p>';
+  else if (p.status === 'soon') head = `<p class="price"><b>Coming soon</b><span>${p.platform === 'matomo' ? 'Built and tested; being prepared for release' : 'Built and tested; being submitted to the Marketplace'}</span></p>`;
   else head = '<p class="price"><b>On request</b><span>Licensed directly by IAM Digital Services</span></p>';
   const extras = p.extras?.length ? `<ul class="extras">${join(p.extras, (x) => `<li>${esc(x)}</li>`)}</ul>` : '';
   const install = p.install ? `<pre class="install"><code>${esc(p.install)}</code></pre>` : '';
