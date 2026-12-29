@@ -67,11 +67,12 @@ export const videos = [
     text: 'Log in to LimeSurvey with a fingerprint, ask for a passkey after the password, and recover the access when a device is lost.',
   },
   {
-    id: 'minBA3IOgb4',
+    id: 'A2vZeNTd7gI',
     title: 'LimeSurvey: SCIM 2.0 user provisioning (ProvisionSCIM plugin)',
     date: '2026-12-29',
     product: 'limesurvey-scim-provisioning',
-    text: 'New people get a LimeSurvey user with the role of their team, and those who leave are signed out and can no longer sign in. From start to finish, with Keycloak.',
+    image: 'hq1',
+    text: 'New people get a LimeSurvey user with the role of their team, and those who leave are signed out and can no longer sign in. The administrator sees who has what, and why. From start to finish, with Keycloak.',
   },
 ];
 
