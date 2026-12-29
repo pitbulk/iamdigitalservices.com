@@ -20,7 +20,7 @@ export function priceText(p) {
   if (p.price) return `${money(p.price, p.currency)} ${p.currency || 'USD'}, one-time purchase${p.store ? ` on the ${p.store}` : ''}${p.extras?.length ? ` (${p.extras.join('; ')})` : ''}`;
   if (isOpen(p)) return `Free, open source${p.licenseName ? ` (${p.licenseName})` : ''}`;
   if (p.priceNote) return p.priceNote;
-  if (p.status === 'soon' && p.platform === 'matomo') return 'Coming soon; early access by email';
+  if (p.status === 'soon' && p.platform !== 'magento') return 'Coming soon; early access by email';
   if (p.status === 'soon') return 'Coming soon to the Adobe Commerce Marketplace; early access by email';
   return 'Licensed directly by IAM Digital Services; ask for a quote';
 }
