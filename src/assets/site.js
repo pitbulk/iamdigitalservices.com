@@ -102,7 +102,14 @@
         if (ok) shown++;
       });
       groups.forEach(function (g) { g.hidden = !g.querySelector('.pcard:not([hidden])'); });
-      parts.forEach(function (p) { p.hidden = !p.querySelector('.pcard:not([hidden])'); });
+      var top = bar.getBoundingClientRect().top;
+      parts.forEach(function (p) {
+        p.hidden = !p.querySelector('.pcard:not([hidden])');
+        // The filter is between the heading of the first part and its products, so that heading is not inside the part
+        var head = document.getElementById(p.getAttribute('data-head'));
+        if (head) head.hidden = p.hidden;
+      });
+      window.scrollBy({ top: bar.getBoundingClientRect().top - top, behavior: 'instant' }); // the filter stays under the pointer
       if (empty) empty.hidden = shown > 0;
       buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-filter') === f ? 'true' : 'false'); });
     };
