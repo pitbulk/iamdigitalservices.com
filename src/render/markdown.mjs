@@ -73,7 +73,7 @@ ${p.compatibility?.length ? `\n## Compatibility\n\n${bullets(p.compatibility)}\n
 ## Documentation
 
 ${docs}
-${p.videos?.length ? `\n## Videos\n\n${p.videos.map(ytLine).join('\n')}\n` : ''}${p.landing ? `\n## Why choose it\n\n${link(landings.find((l) => l.slug === p.landing).title, `/${p.landing}/`)}\n` : ''}${p.related?.length ? `\n## Related\n\n${p.related.map((s) => productLine(bySlug[s])).join('\n')}\n` : ''}
+${p.videos?.length ? `\n## Videos\n\n${[...p.videos.map(ytLine), ...(p.providerVideos || []).map((v) => `- ${link(v.title, `https://www.youtube.com/watch?v=${v.id}`)}`)].join('\n')}\n` : ''}${p.landing ? `\n## Why choose it\n\n${link(landings.find((l) => l.slug === p.landing).title, `/${p.landing}/`)}\n` : ''}${p.related?.length ? `\n## Related\n\n${p.related.map((s) => productLine(bySlug[s])).join('\n')}\n` : ''}
 Contact: ${c.company.email}
 `;
 }

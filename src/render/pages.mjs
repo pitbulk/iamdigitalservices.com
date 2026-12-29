@@ -177,6 +177,7 @@ export function product(p) {
 <div class="prose">${join(p.text, (t) => `<p>${esc(t)}</p>`)}</div>
 ${cmpLink(p)}${upgradeLink(p)}${requiresBox(p)}
 ${vids.length ? `<h2 class="h-sub" id="video">Video</h2><div class="video-row ${vids.length === 1 ? 'one' : ''}">${join(vids, (v) => video(v))}</div>${videoNote}` : ''}
+${p.providerVideos?.length ? `<h2 class="h-sub" id="provider-videos">With your identity provider</h2><div class="video-grid">${join(p.providerVideos, (v) => `<article class="vcard">${video(v.id, { title: v.title, image: v.image })}</article>`)}</div>${vids.length ? '' : videoNote}` : ''}
 <h2 class="h-sub">Features</h2>${checks(p.features)}
 ${p.compatibility?.length ? `<h2 class="h-sub">Compatibility</h2>${checks(p.compatibility)}` : ''}
 ${p.license ? `<h2 class="h-sub">License</h2><p>${esc(p.license)}</p>` : ''}
@@ -407,13 +408,13 @@ export function warehouseDemo() {
 export function videosPage() {
   return {
     path: '/videos/', id: 'videos', section: 'videos',
-    title: 'Videos: Magento SSO, OpenID Connect, SCIM and passkey demos',
+    title: 'Videos: Magento and LimeSurvey SSO, SCIM and passkey demos',
     pageType: 'CollectionPage',
     crumbs: [['Home', '/'], ['Videos', '/videos/']],
     videos: videos.map((v) => v.id),
-    desc: 'Short demos of the IAM Digital Services extensions for Magento: SAML SSO, OpenID Connect, SCIM 2.0 provisioning and passkeys.',
+    desc: 'Short demos of the IAM Digital Services extensions for Magento and LimeSurvey: SAML SSO, OpenID Connect, SCIM 2.0 provisioning and passkeys.',
     body: [
-      pageHead({ kicker: 'Videos', title: 'See the extensions working', lead: 'Short demos recorded on real stores with real identity providers. More on our YouTube channel.', extra: `<p class="actions"><a class="btn ghost" href="${c.company.youtube}" rel="noopener">${icon('youtube')}<span>YouTube channel</span></a></p>` }),
+      pageHead({ kicker: 'Videos', title: 'See the extensions working', lead: 'Short demos recorded on real stores and LimeSurvey sites with real identity providers. More on our YouTube channel.', extra: `<p class="actions"><a class="btn ghost" href="${c.company.youtube}" rel="noopener">${icon('youtube')}<span>YouTube channel</span></a></p>` }),
       `<section class="sec"><div class="wrap"><div class="video-grid">${join(videos, (v) => {
         const p = bySlug[v.product];
         return `<article class="vcard">${video(v.id)}<p>${esc(v.text)}</p>${p ? `<p><a href="${productUrl(p)}">${esc(p.name)} ${icon('arrow')}</a></p>` : ''}</article>`;

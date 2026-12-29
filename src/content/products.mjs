@@ -6,6 +6,12 @@
 //          request     sold directly by us (contact us)
 //          maintained | unmaintained | deprecated | archived   (open source)
 //
+// videos:          IDs of public videos, listed in videos.mjs.
+// providerVideos:  { id, name, title, image } of the videos with one identity provider each (image: another
+//                  YouTube frame, hq1 to hq3, when the default one is poor). They are unlisted on
+//                  YouTube, so they are only shown on the product page: not in /videos/, the sitemap or the
+//                  structured data.
+//
 // Prices and document links were read from the Adobe Commerce Marketplace on 18 December 2026, and
 // from the Survey Consulting shop (AuthSAML2 for LimeSurvey) on 23 December 2026.
 
@@ -30,7 +36,7 @@ const magentoCompat = (from = '2.4') => [
 export const platforms = {
   magento: { label: 'Magento 2', note: 'For Magento Open Source, Adobe Commerce and Mage-OS.' },
   matomo: { label: 'Matomo', note: 'For Matomo On-Premise.' },
-  limesurvey: { label: 'LimeSurvey', note: 'For LimeSurvey Community Edition. Sold by our partner Survey Consulting.' },
+  limesurvey: { label: 'LimeSurvey', note: 'For LimeSurvey Community Edition. AuthSAML2 is sold by our partner Survey Consulting.' },
   osticket: { label: 'OsTicket', note: 'For self-hosted OsTicket help desks.' },
   toolkit: { label: 'SAML toolkits', note: 'Libraries that add SAML single sign-on to an application. MIT licensed.' },
   plugin: { label: 'Open source plugins', note: 'SAML plugins for open source applications.' },
@@ -458,8 +464,111 @@ export const commercial = [
     compatibility: ['LimeSurvey 7 (tested with 7.10.0)', 'LimeSurvey 6', 'LimeSurvey 5', 'Any SAML 2.0 identity provider'],
     docs: [{ label: 'User Guide (LimeSurvey 7)', url: 'https://survey-consulting.com/wp-content/uploads/Limesurvey7_AUthSAML2.pdf', kind: 'PDF', from: 'Survey Consulting' }],
     buy: { label: 'Buy on Survey Consulting', url: 'https://survey-consulting.com/product/limesurvey-saml-plugin/' },
-    related: ['php-saml'],
+    related: ['limesurvey-oidc-sso', 'limesurvey-scim-provisioning', 'limesurvey-passkeys', 'php-saml'],
     tags: ['SAML 2.0'],
+  },
+  {
+    slug: 'limesurvey-oidc-sso',
+    seoTitle: 'LimeSurvey OpenID Connect and OAuth2 SSO plugin (AuthOAuth2OIDC)',
+    name: 'AuthOAuth2OIDC for LimeSurvey',
+    platform: 'limesurvey',
+    icon: 'oidc',
+    status: 'soon',
+    short: 'Sign in to LimeSurvey with Microsoft Entra ID, Google, Okta, OneLogin, Keycloak, GitHub or any OpenID Connect or OAuth2 provider.',
+    text: [
+      'Let the users of your LimeSurvey sign in with the account they already have in your organization. The administrator picks a provider from a list, copies the redirect URI, writes the client ID and the secret, and tests the sign-in before anyone else sees the button.',
+      'People without a LimeSurvey user can get one on their first sign-in, with the groups and roles that the provider sends. Those who already have a user link it once, with a code sent by email or their password. Survey participants can sign in too, instead of typing an access code.',
+    ],
+    features: [
+      'Ready-made settings for 20 identity providers, and any other with OpenID Connect or OAuth2',
+      'Several providers at the same time, each with its button and its rules',
+      'A test sign-in that shows what the provider sends and what LimeSurvey would do, and changes nothing',
+      'Users created or linked on the first sign-in, with rules by email domain, group or any claim',
+      'LimeSurvey groups and roles from those of the provider',
+      'Sign-out also at the provider, back-channel logout and Universal Logout (Global Token Revocation)',
+      'Single sign-on as the only way in, if you choose it',
+      'Survey participants can sign in instead of typing an access code',
+      'Dynamic client registration, where the provider allows it',
+      'An activity log with filters and export, and a page where users link and unlink their accounts',
+      'Pages for users in 10 languages: English, Arabic, French, German, Hindi, Japanese, Portuguese (Brazil), Russian, Simplified Chinese and Spanish. The administration pages are in English',
+    ],
+    compatibility: ['LimeSurvey 6 and 7', 'PHP 8.1 or later (tested with 8.3, 8.4 and 8.5)', 'MySQL, MariaDB or PostgreSQL (tested with MySQL 8.4, MariaDB 10.6 and 11.4, and PostgreSQL 18)', 'HTTPS'],
+    buy: null,
+    videos: ['FoYpKzkxDGQ'],
+    providerVideos: [
+      { id: 'yZM6fSTeilc', name: 'Microsoft Entra ID', title: 'LimeSurvey single sign-on with Microsoft Entra ID (Azure AD), step by step', image: 'hq1' },
+      { id: 'b3eFZM35cX8', name: 'Okta', title: 'LimeSurvey single sign-on with Okta, step by step', image: 'hq1' },
+      { id: 'HOCIee6JFac', name: 'OneLogin', title: 'LimeSurvey single sign-on with OneLogin, step by step', image: 'hq1' },
+    ],
+    related: ['limesurvey-scim-provisioning', 'limesurvey-passkeys', 'limesurvey-authsaml2'],
+    tags: ['OpenID Connect', 'OAuth 2.0'],
+  },
+  {
+    slug: 'limesurvey-scim-provisioning',
+    seoTitle: 'LimeSurvey SCIM 2.0 provisioning with Okta, Entra ID, OneLogin',
+    name: 'ProvisionSCIM for LimeSurvey',
+    platform: 'limesurvey',
+    icon: 'scim',
+    status: 'soon',
+    short: 'Okta, Microsoft Entra ID, OneLogin or Keycloak create, update and deactivate the users of LimeSurvey, and choose their roles and user groups.',
+    text: [
+      'ProvisionSCIM adds a SCIM 2.0 server to LimeSurvey. When somebody joins the team, the identity provider creates their LimeSurvey user, and its groups give the roles and user groups. When they leave, the user is deactivated and its open sessions end at once; the surveys stay.',
+      'It manages accounts, not the sign-in: use it next to any login of LimeSurvey, or with a single sign-on plugin. Each identity provider has its own connection, with its token, its rules and its limits.',
+    ],
+    features: [
+      'A SCIM 2.0 server (RFC 7643 and RFC 7644) for users and groups, with filters and PATCH',
+      'Setup steps for Okta, Microsoft Entra ID, OneLogin, Google Workspace, Keycloak and other SCIM 2.0 clients',
+      'Users created, updated, deactivated, reactivated and deleted by the identity provider',
+      'Roles, user groups and superadministrator access from the groups or attributes the identity provider sends',
+      'Any number of connections, for several identity providers',
+      'Deactivation ends the open sessions at once',
+      'Superadministrators are never linked to a connection, and the last one always keeps its access',
+      'A hashed token, allowed IP addresses and a rate limit for each connection; HTTPS required by default',
+      'Activity log with filters and CSV or JSON export',
+      '8 languages: English, Dutch, French, German, Italian, Portuguese (Brazil), Simplified Chinese and Spanish',
+    ],
+    compatibility: ['LimeSurvey 7 (tested with 7.0.13)', 'PHP 8.2 or later', 'MySQL or MariaDB (tested with MySQL 8.4, MariaDB 10.6 and 11.4)', 'HTTPS'],
+    buy: null,
+    videos: ['minBA3IOgb4'],
+    providerVideos: [
+      { id: 'OhPLUekGW7A', name: 'Okta', title: 'LimeSurvey: SCIM 2.0 user provisioning with Okta', image: 'hq1' },
+      { id: 'gsc3CMu9BVY', name: 'Microsoft Entra ID', title: 'LimeSurvey: SCIM 2.0 user provisioning with Microsoft Entra ID', image: 'hq1' },
+      { id: 'l2r2IqPKyow', name: 'OneLogin', title: 'LimeSurvey: SCIM 2.0 user provisioning with OneLogin', image: 'hq1' },
+    ],
+    related: ['limesurvey-oidc-sso', 'limesurvey-authsaml2', 'limesurvey-passkeys'],
+    tags: ['SCIM 2.0', 'Lifecycle'],
+  },
+  {
+    slug: 'limesurvey-passkeys',
+    seoTitle: 'LimeSurvey passkey login and two-factor plugin (AuthPasskey)',
+    name: 'AuthPasskey for LimeSurvey',
+    platform: 'limesurvey',
+    icon: 'passkey',
+    status: 'soon',
+    short: 'Log in to the LimeSurvey administration with a fingerprint, a face, a PIN or a security key, instead of a password or after it.',
+    text: [
+      'AuthPasskey adds passkeys (WebAuthn / FIDO2) to the LimeSurvey administration. Users add and manage their own passkeys and log in with one click, or keep their password and confirm each login with a passkey.',
+      'Administrators decide who can use passkeys, whether to require them and which authenticators to accept, and follow everything in an activity log.',
+    ],
+    features: [
+      'Passkey button on the login page, and suggestions in the username field',
+      'Optional login page that asks for the username first',
+      'Passkeys instead of the password, or after it: each user can turn on "Ask for a passkey after the password"',
+      'A page where users add, rename and delete their own passkeys',
+      'Who has a passkey and who has none, with settings to invite users to add one or require it',
+      'Refuse the password of users who have a passkey, also in the RemoteControl and REST APIs',
+      'Accept only the authenticator models you allow, verified with the FIDO Alliance metadata',
+      'Lost devices: recovery codes, a link by email if you allow it, an administrator or a console command',
+      'Emails to the user when something changes, a permission, and an activity log with CSV and JSON export',
+      'Works next to the two-factor plugin of LimeSurvey: a passkey can replace its code',
+      'Passkeys with a lifetime, if you want one, and a warning before they expire',
+      '10 languages: English, Dutch, French, German, Italian, Japanese, Polish, Portuguese (Brazil), Simplified Chinese and Spanish',
+    ],
+    compatibility: ['LimeSurvey 6 and 7 (tested with 6.17.19, 7.0.13 and 7.15.1)', 'PHP 8.2 or later with OpenSSL', 'MySQL, MariaDB or PostgreSQL (tested with MySQL 8.4, MariaDB 10.6 and 11.4, and PostgreSQL 18)', 'HTTPS'],
+    buy: null,
+    videos: ['fIU9NQsvtak'],
+    related: ['limesurvey-oidc-sso', 'limesurvey-authsaml2', 'limesurvey-scim-provisioning'],
+    tags: ['WebAuthn', '2FA'],
   },
   /* ------------------------------------------------------------ OsTicket */
   {

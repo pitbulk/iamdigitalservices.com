@@ -42,11 +42,11 @@ export const productGrid = (list) => `<div class="pgrid">${join(list, productCar
 
 // YouTube video: a thumbnail that becomes the player on click (no YouTube request before that,
 // except the thumbnail image). Without JavaScript it is a link to YouTube.
-export function video(id, { title, eager = false } = {}) {
+export function video(id, { title, eager = false, image } = {}) {
   const v = videoById[id];
   const t = title || v?.title || 'Video';
   return `<figure class="video"><a class="yt" href="https://www.youtube.com/watch?v=${id}" data-yt="${id}" data-title="${esc(t)}" rel="noopener" target="_blank">
-<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="${esc(t)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} width="480" height="360">
+<img src="https://i.ytimg.com/vi/${id}/${image || v?.image || 'hqdefault'}.jpg" alt="${esc(t)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} width="480" height="360">
 <span class="yt-play">${icon('play')}</span><span class="yt-label">Play video</span></a>
 <figcaption>${esc(t)}</figcaption></figure>`;
 }
@@ -97,7 +97,7 @@ export function priceBox(p) {
   if (p.price) head = `<p class="price"><b>${money(p.price, p.currency)}</b><span>${esc(p.priceNote || 'One-time purchase')}</span></p>`;
   else if (open) head = `<p class="price"><b>Free</b><span>Open source${p.licenseName ? `, ${esc(p.licenseName)} license` : ''}</span></p>`;
   else if (p.priceNote) head = `<p class="price"><span>${esc(p.priceNote)}</span></p>`;
-  else if (p.status === 'soon') head = `<p class="price"><b>Coming soon</b><span>${p.platform === 'matomo' ? 'Built and tested; being prepared for release' : 'Built and tested; being submitted to the Marketplace'}</span></p>`;
+  else if (p.status === 'soon') head = `<p class="price"><b>Coming soon</b><span>${p.platform === 'magento' ? 'Built and tested; being submitted to the Marketplace' : 'Built and tested; being prepared for release'}</span></p>`;
   else head = '<p class="price"><b>On request</b><span>Licensed directly by IAM Digital Services</span></p>';
   const extras = p.extras?.length ? `<ul class="extras">${join(p.extras, (x) => `<li>${esc(x)}</li>`)}</ul>` : '';
   const install = p.install ? `<pre class="install"><code>${esc(p.install)}</code></pre>` : '';

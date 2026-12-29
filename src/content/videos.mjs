@@ -51,6 +51,28 @@ export const videos = [
     product: 'magento-passkey-2fa',
     text: 'Administrators confirm their password sign-in with one of their passkeys.',
   },
+  {
+    id: 'FoYpKzkxDGQ',
+    title: 'OAuth2 and OpenID Connect sign-in for LimeSurvey: single sign-on in three minutes',
+    date: '2026-12-29',
+    product: 'limesurvey-oidc-sso',
+    image: 'hq1',
+    text: 'An administrator connects an identity provider, and people sign in to LimeSurvey with the account of their organization.',
+  },
+  {
+    id: 'fIU9NQsvtak',
+    title: 'AuthPasskey for LimeSurvey: log in with a passkey, second factor and recovery',
+    date: '2026-12-29',
+    product: 'limesurvey-passkeys',
+    text: 'Log in to LimeSurvey with a fingerprint, ask for a passkey after the password, and recover the access when a device is lost.',
+  },
+  {
+    id: 'minBA3IOgb4',
+    title: 'LimeSurvey: SCIM 2.0 user provisioning (ProvisionSCIM plugin)',
+    date: '2026-12-29',
+    product: 'limesurvey-scim-provisioning',
+    text: 'New people get a LimeSurvey user with the role of their team, and those who leave are signed out and can no longer sign in. From start to finish, with Keycloak.',
+  },
 ];
 
 export const videoById = Object.fromEntries(videos.map((v) => [v.id, v]));
